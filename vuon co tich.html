@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vương Quốc Cổ Tích Tuần 2 của Linh Đan (Chíp) – Cơ Thể Xinh Xắn & Cảm Xúc ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       1. BIẾN MÀU PASTEL CỔ TÍCH & CÀI ĐẶT CHUNG
+    ========================================================= */
+    :root {
+      --bg-grad: linear-gradient(135deg, #ffe3f1 0%, #f3e8ff 35%, #d8f5f0 70%, #fff6cc 100%);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --pink: #ff5ca8;
+      --pink-dark: #d63384;
+      --lavender: #9b6bff;
+      --mint: #20c997;
+      --sunny: #ffd43b;
+      --orange-warm: #ff922b;
+      --text-main: #4a2e5c;
+      --text-soft: #785f8c;
+      --border-soft: #ffc2de;
+      --shadow-soft: 0 10px 26px rgba(155, 107, 255, 0.14);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Nunito', 'Fredoka', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Họa tiết mây sao trôi nhẹ */
+    .bg-deco {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .deco-item {
+      position: absolute;
+      font-size: 2.4rem;
+      opacity: 0.3;
+      animation: floatDeco 16s ease-in-out infinite alternate;
+    }
+    .deco-item:nth-child(1) { top: 6%; left: 4%; }
+    .deco-item:nth-child(2) { top: 15%; right: 6%; animation-duration: 19s; }
+    .deco-item:nth-child(3) { bottom: 14%; left: 6%; animation-duration: 21s; }
+    .deco-item:nth-child(4) { bottom: 8%; right: 8%; animation-duration: 15s; }
+
+    @keyframes floatDeco {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(16px, -18px) rotate(12deg); }
+    }
+
+    .app-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 14px 48px;
+    }
+
+    /* =========================================================
+       2. THANH TRÊN CÙNG (TOP BAR)
+    ========================================================= */
+    .top-bar {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 3px solid #fff;
+      border-radius: var(--radius-xl);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(1rem, 2.8vw, 1.22rem);
+      font-weight: 700;
+      color: var(--pink-dark);
+      line-height: 1.2;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 2px solid #fff;
+      border-radius: var(--radius-pill);
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+      transition: transform 0.12s ease;
+    }
+    .pill-btn:active { transform: translateY(2px) scale(0.97); }
+    .btn-home { background: linear-gradient(135deg, #ff6b9e, #e64980); color: #fff; }
+    .btn-speed { background: #f3f0ff; color: #6741d9; }
+    .btn-sound { background: #e7f5ff; color: #1971c2; }
+    .btn-sound.muted { background: #f1f3f5; color: #868e96; }
+    .btn-stickers { background: #ffe3ee; color: #c2255c; }
+    .btn-parent { background: #fff3bf; color: #d9480f; }
+
+    .star-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #fff9db, #ffe066);
+      border: 2px solid #fff;
+      color: #d9480f;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 3px 8px rgba(250, 176, 5, 0.25);
+    }
+
+    /* =========================================================
+       3. LINH VẬT & RUY-BĂNG KHEN NGỢI
+    ========================================================= */
+    .mascot-box {
+      background: var(--card-bg);
+      border: 3px solid #fff;
+      border-radius: var(--radius-xl);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .mascot-avatar {
+      font-size: 3.3rem;
+      line-height: 1;
+      flex-shrink: 0;
+      cursor: pointer;
+      animation: mascotIdle 2.6s ease-in-out infinite;
+    }
+    @keyframes mascotIdle {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .mascot-avatar.dance {
+      animation: mascotDance 0.5s ease-in-out 2;
+    }
+    @keyframes mascotDance {
+      0%, 100% { transform: scale(1) rotate(0); }
+      30% { transform: scale(1.24) rotate(-12deg) translateY(-10px); }
+      70% { transform: scale(1.24) rotate(12deg) translateY(-10px); }
+    }
+    .mascot-speech {
+      flex: 1;
+      background: #fff9fc;
+      border: 2px dashed var(--border-soft);
+      border-radius: 18px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text-main);
+      transition: all 0.25s ease;
+    }
+    .mascot-speech.praise-ribbon {
+      background: linear-gradient(135deg, #fff9db, #ffe3ee);
+      border: 2px solid #ffd43b;
+      color: #c2255c;
+      box-shadow: 0 4px 14px rgba(255, 212, 59, 0.35);
+    }
+
+    /* =========================================================
+       4. CHUYỂN CẢNH & BẢN ĐỒ VƯƠNG QUỐC TUẦN 2
+    ========================================================= */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeUp 0.28s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-banner {
+      text-align: center;
+      background: linear-gradient(135deg, #ffffff 0%, #fff0f6 100%);
+      border: 4px solid #fff;
+      border-radius: var(--radius-xl);
+      padding: 20px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+    .hero-banner h1 {
+      margin: 0 0 6px;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(1.35rem, 4.2vw, 2rem);
+      background: linear-gradient(90deg, #ff5ca8, #9b6bff, #20c997);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-banner p {
+      margin: 0;
+      font-weight: 800;
+      color: var(--text-soft);
+      font-size: 0.98rem;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .map-grid { grid-template-columns: 1fr; }
+    }
+
+    .stage-card {
+      border: 4px solid #fff;
+      border-radius: var(--radius-xl);
+      padding: 18px 16px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .stage-card:hover { transform: translateY(-4px) scale(1.015); }
+    .stage-card:active { transform: translateY(2px) scale(0.98); }
+
+    .stage-icon {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+    .stage-info { flex: 1; }
+    .stage-day {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--pink-dark);
+      margin-bottom: 4px;
+    }
+    .stage-info h2 { margin: 0 0 3px; font-size: 1.15rem; font-weight: 900; }
+    .stage-info p { margin: 0 0 6px; font-size: 0.88rem; font-weight: 700; color: var(--text-soft); }
+    .stage-stars { font-size: 1.12rem; letter-spacing: 2px; }
+
+    .s-d1 { background: linear-gradient(135deg, #ffe3ee, #ffd0e4); }
+    .s-d2 { background: linear-gradient(135deg, #e5dbff, #d0ebff); }
+    .s-d3 { background: linear-gradient(135deg, #fff3bf, #ffe0b2); }
+    .s-d4 { background: linear-gradient(135deg, #d3f9d8, #c3fae8); }
+    .s-d5 { background: linear-gradient(135deg, #ffd8e4, #e5dbff); }
+    .s-d6 { background: linear-gradient(135deg, #d8f5ff, #fff3bf); }
+
+    /* =========================================================
+       5. KHUNG CHẶNG CHƠI & NÚT BẤM LỚN
+    ========================================================= */
+    .stage-header {
+      background: var(--card-bg);
+      border: 3px solid #fff;
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+    .stage-header h2 { margin: 0 0 10px; font-size: 1.4rem; font-weight: 900; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #f3e8ff;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #6741d9;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--pink), var(--lavender));
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(155, 107, 255, 0.3);
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border: 4px solid #fff;
+      border-radius: var(--radius-xl);
+      padding: 20px 16px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .big-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 1.04rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.12s;
+    }
+    .big-btn:active { transform: translateY(3px) scale(0.97); }
+    .b-blue { background: linear-gradient(135deg, #4dabf7, #228be6); box-shadow: 0 5px 0 #1864ab; }
+    .b-pink { background: linear-gradient(135deg, #ff6b9e, #e64980); box-shadow: 0 5px 0 #a61e4d; }
+    .b-purple { background: linear-gradient(135deg, #9775fa, #7048e8); box-shadow: 0 5px 0 #5f3dc4; }
+    .b-green { background: linear-gradient(135deg, #51cf66, #2f9e44); box-shadow: 0 5px 0 #2b8a3e; }
+    .b-orange { background: linear-gradient(135deg, #ffa94d, #f76707); box-shadow: 0 5px 0 #d9480f; }
+
+    /* =========================================================
+       6. BỐ CỤC TƯƠNG TÁC SVG + THẺ TỪ
+    ========================================================= */
+    .split-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    @media (max-width: 720px) {
+      .split-stage { grid-template-columns: 1fr; }
+    }
+
+    .svg-box {
+      background: linear-gradient(135deg, #fff9fc, #f3f0ff);
+      border: 4px dashed var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-hotspot {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.2s ease;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .svg-hotspot:hover { filter: drop-shadow(0 0 8px rgba(255, 92, 168, 0.7)); }
+    .svg-hotspot.glow {
+      filter: drop-shadow(0 0 14px #ffd43b) drop-shadow(0 0 8px #ff5ca8);
+      transform: scale(1.1);
+    }
+
+    .voice-morph-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .morph-btn {
+      border: 2px solid #fff;
+      background: #f8f0fc;
+      color: #6741d9;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+    }
+    .morph-btn.active {
+      background: linear-gradient(135deg, #ff6b9e, #9b6bff);
+      color: #fff;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .cards-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .learn-card {
+      background: #fff;
+      border: 4px solid #fff;
+      border-radius: var(--radius-lg);
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 7px 16px rgba(0, 0, 0, 0.07);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .learn-card:active { transform: scale(0.96); }
+    .learn-emoji { font-size: 2.8rem; line-height: 1.1; }
+    .learn-en { font-size: 1.25rem; font-weight: 900; color: var(--text-main); }
+    .learn-vi { font-size: 0.88rem; font-weight: 700; color: var(--text-soft); }
+    .learn-tpr {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #6741d9;
+      background: #f3f0ff;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Phản hồi tích cực: thắng phát sáng vàng, chưa đúng rung nhẹ cam ấm (KHÔNG dấu X đỏ) */
+    @keyframes gentleWobble {
+      0%, 100% { transform: translateX(0) rotate(0); }
+      25% { transform: translateX(-8px) rotate(-3deg); }
+      50% { transform: translateX(8px) rotate(3deg); }
+      75% { transform: translateX(-4px) rotate(-2deg); }
+    }
+    .wobble-warm {
+      animation: gentleWobble 0.45s ease;
+      border-color: var(--orange-warm) !important;
+      box-shadow: 0 0 16px rgba(255, 146, 43, 0.55) !important;
+    }
+
+    @keyframes winPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.12) rotate(3deg); }
+      100% { transform: scale(1); }
+    }
+    .win-pop {
+      animation: winPop 0.55s ease;
+      border-color: #ffd43b !important;
+      box-shadow: 0 0 24px rgba(255, 212, 59, 0.9) !important;
+    }
+
+    @keyframes teddyDance {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-10px) rotate(-5deg); }
+      75% { transform: translateY(-10px) rotate(5deg); }
+    }
+    .teddy-dancing { animation: teddyDance 0.45s ease-in-out 3; }
+
+    /* =========================================================
+       7. GƯƠNG THẦN (NGÀY 3), BÁC SĨ NHÍ (NGÀY 5), CÔ GIÁO NHỎ (NGÀY 6-7)
+    ========================================================= */
+    .mirror-frame {
+      max-width: 340px;
+      margin: 0 auto 16px;
+      padding: 20px 16px;
+      border-radius: 50% 50% 42% 42% / 44% 44% 50% 50%;
+      background: linear-gradient(135deg, #e7f5ff 0%, #f3f0ff 50%, #fff0f6 100%);
+      border: 8px solid #ffd43b;
+      box-shadow: 0 0 26px rgba(155, 107, 255, 0.35), inset 0 0 20px rgba(255, 255, 255, 0.9);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .mirror-frame.magic-glow {
+      transform: scale(1.06);
+      box-shadow: 0 0 40px #ffd43b, 0 0 25px #ff6b9e;
+    }
+
+    /* Khay băng cá nhân Ngày 5 */
+    .bandaid-tray {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .bandaid-btn {
+      border: 3px solid #fff;
+      border-radius: 18px;
+      padding: 10px 14px;
+      min-width: 92px;
+      cursor: pointer;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.92rem;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.14);
+      transition: transform 0.15s;
+    }
+    .bandaid-btn.selected {
+      transform: translateY(-6px) scale(1.08);
+      box-shadow: 0 0 0 4px #ffd43b, 0 10px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .doctor-case-box {
+      background: linear-gradient(135deg, #fff0f6, #fff9db);
+      border: 3px dashed #ff9ec4;
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    /* Cô giáo nhỏ Ngày 6-7 */
+    .teddy-stage {
+      background: linear-gradient(135deg, #e7f5ff, #f3f0ff);
+      border: 4px solid #fff;
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .teddy-bubble {
+      background: #fff;
+      border: 3px solid #ffd43b;
+      border-radius: 20px;
+      padding: 10px 18px;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #d9480f;
+    }
+
+    /* =========================================================
+       8. PHÁO GIẤY & MODALS (HIGH-FIVE, STICKER, GÓC BỐ MẸ)
+    ========================================================= */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 46, 92, 0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-overlay.show { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border: 5px solid #ffd43b;
+      border-radius: 30px;
+      padding: 22px 18px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .highfive-btn {
+      font-size: 4.8rem;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      background: linear-gradient(135deg, #ffd43b, #ff6b9e);
+      box-shadow: 0 10px 25px rgba(255, 107, 158, 0.45);
+      cursor: pointer;
+      margin: 12px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulseHF 1.3s ease-in-out infinite;
+    }
+    @keyframes pulseHF {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .sticker-grid-modal {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .sticker-card {
+      border: 3px solid #ffd6e7;
+      border-radius: 20px;
+      padding: 14px 10px;
+      background: linear-gradient(135deg, #fff9db, #ffe3ee);
+    }
+    .sticker-card.locked {
+      filter: grayscale(100%);
+      opacity: 0.45;
+      background: #f8f9fa;
+      border-color: #dee2e6;
+    }
+
+    /* Góc Bố Mẹ */
+    .parent-tabs {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .parent-tab {
+      border: none;
+      background: #f3f0ff;
+      color: #6741d9;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .parent-tab.active { background: #6741d9; color: #fff; }
+    .parent-content { text-align: left; font-size: 0.9rem; line-height: 1.5; }
+    .vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+    .vocab-table th, .vocab-table td {
+      border: 1px solid #e9ecef;
+      padding: 6px;
+      text-align: left;
+    }
+    .vocab-table th { background: #fff0f6; color: #c2255c; }
+    .mini-speak-btn {
+      border: none;
+      background: #e7f5ff;
+      color: #1971c2;
+      border-radius: 999px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-deco" aria-hidden="true">
+    <div class="deco-item">☁️</div>
+    <div class="deco-item">✨</div>
+    <div class="deco-item">🌈</div>
+    <div class="deco-item">🦋</div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- MODAL ĐẬP TAY HIGH-FIVE -->
+  <div class="modal-overlay" id="highFiveModal">
+    <div class="modal-card">
+      <h2 style="margin:0 0 6px; color:#e64980;">🎉 Hoàn Thành Chặng Học! 🎉</h2>
+      <p style="font-weight:800; margin:0 0 8px;">Linh Đan (Chíp) siêu quá! Đập tay High-Five để nhận Sticker mới nhé!</p>
+      <button class="highfive-btn" id="hfButton" onclick="triggerHighFive()">🙌</button>
+      <div id="hfRewardBox" style="display:none; margin-top:10px;">
+        <div id="hfStickerEmoji" style="font-size:3.8rem;">👑</div>
+        <p id="hfStickerName" style="font-weight:900; color:#6741d9; margin:4px 0 14px;"></p>
+        <button class="big-btn b-pink" onclick="closeHighFiveAndGoHome()">🗺️ Về Bản Đồ Vương Quốc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BỘ SƯU TẬP STICKER -->
+  <div class="modal-overlay" id="stickerModal" onclick="closeStickerModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0; color:#c2255c;">🎁 Bộ Sưu Tập Sticker Tuần 2</h3>
+        <button class="pill-btn" onclick="closeStickerModal()" style="background:#f1f3f5;">✖ Đóng</button>
+      </div>
+      <div class="sticker-grid-modal" id="stickerModalGrid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL GÓC BỐ MẸ -->
+  <div class="modal-overlay" id="parentModal" onclick="closeParentModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0; color:#6741d9;">👨‍👩‍👧 Góc Bố Mẹ — Tuần 2</h3>
+        <button class="pill-btn" onclick="closeParentModal()" style="background:#f1f3f5;">✖ Đóng</button>
+      </div>
+
+      <div class="parent-tabs">
+        <button class="parent-tab active" onclick="showParentTab('vocab', this)">📖 12 Từ Vựng</button>
+        <button class="parent-tab" onclick="showParentTab('moments', this)">⏰ 5 Khoảnh Khắc Vàng</button>
+        <button class="parent-tab" onclick="showParentTab('rules', this)">💡 4 Quy Tắc Vàng</button>
+      </div>
+
+      <div id="pt-vocab" class="parent-content">
+        <table class="vocab-table">
+          <thead>
+            <tr><th>Nghe</th><th>Từ</th><th>IPA</th><th>Tách âm chậm</th><th>Mẹo TPR</th></tr>
+          </thead>
+          <tbody id="parentVocabBody"></tbody>
+        </table>
+      </div>
+
+      <div id="pt-moments" class="parent-content" style="display:none;">
+        <p>Chèn 1 câu tiếng Anh ngắn vào sinh hoạt hằng ngày để bé Linh Đan (Chíp) ghi nhớ tự nhiên:</p>
+        <ol style="padding-left:20px;">
+          <li><strong>Thức dậy:</strong> <em>"Good morning! Open your eyes! Are you happy?"</em></li>
+          <li><strong>Rửa tay / Rửa mặt:</strong> <em>"Wash your hands! Wash your face! Touch your nose!"</em></li>
+          <li><strong>Bữa ăn:</strong> <em>"Are you hungry? Yummy! Open your mouth!"</em></li>
+          <li><strong>Chơi vận động / Mặc đồ:</strong> <em>"Hands up! Touch your head, knees and toes!"</em></li>
+          <li><strong>Đi ngủ:</strong> <em>"Are you sleepy? Close your eyes! Good night!"</em></li>
+        </ol>
+      </div>
+
+      <div id="pt-rules" class="parent-content" style="display:none;">
+        <ul style="padding-left:20px;">
+          <li><strong>Không hỏi dịch tiếng Việt:</strong> Không hỏi <em>"Cái mũi tiếng Anh là gì?"</em>. Hãy chỉ vào mũi và hỏi <em>"What is this?"</em> hoặc hô <em>"Touch your nose!"</em>.</li>
+          <li><strong>Tôn trọng giai đoạn im lặng (Silent Period):</strong> Bé chỉ cần nghe hiểu và chạm đúng đã rất tuyệt vời, không ép bé đọc to ngay lập tức.</li>
+          <li><strong>Sửa lỗi tinh tế 3 bước:</strong> Không nói <em>"Sai rồi"</em>. Khen ý đúng → lặp lại chuẩn rõ âm cuối → mời bé nói lại cùng Gấu bông.</li>
+          <li><strong>Dừng khi bé còn đang vui:</strong> Giữ mỗi buổi 10–15 phút để bé luôn hào hứng cho ngày hôm sau.</li>
+        </ul>
+        <div style="margin-top:14px; text-align:center; padding-top:10px; border-top:1px dashed #dee2e6;">
+          <button class="pill-btn" id="btnAskReset" style="background:#ffe3e3; color:#c92a2a;" onclick="showResetConfirm()">🗑️ Đặt lại tiến trình Tuần 2</button>
+          <div id="resetConfirmBox" style="display:none; margin-top:8px;">
+            <span style="font-weight:800; color:#c92a2a;">Chắc chắn xóa sao & sticker Tuần 2?</span>
+            <button class="pill-btn" style="background:#e03131; color:#fff;" onclick="resetAllProgress()">Đồng ý</button>
+            <button class="pill-btn" style="background:#e9ecef;" onclick="hideResetConfirm()">Hủy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-wrap">
+    <!-- THANH TRÊN CÙNG -->
+    <header class="top-bar">
+      <div class="top-brand">
+        <button class="pill-btn btn-home" id="btnHome" onclick="goHome()" style="display:none;">🏠 Bản đồ</button>
+        <h1 class="brand-title">👑 Vương Quốc Cổ Tích Tuần 2 - Bé Linh Đan (Chíp)</h1>
+      </div>
+      <div class="top-controls">
+        <div class="star-badge">⭐ <span id="starCount">0</span></div>
+        <button class="pill-btn btn-speed" id="btnSpeed" onclick="toggleSpeed()">🐢 Chậm rõ</button>
+        <button class="pill-btn btn-sound" id="btnSound" onclick="toggleSound()">🔊 Âm thanh</button>
+        <button class="pill-btn btn-stickers" id="btnStickers" onclick="openStickerModal()">🎁 Sticker (0/6)</button>
+        <button class="pill-btn btn-parent" onclick="openParentModal()">👨‍👩‍👧 Góc Bố Mẹ</button>
+      </div>
+    </header>
+
+    <!-- LINH VẬT & RUY-BĂNG KHEN NGỢI -->
+    <section class="mascot-box">
+      <div class="mascot-avatar" id="mascotAvatar" onclick="mascotGreet()">🧸</div>
+      <div class="mascot-speech" id="mascotSpeech">
+        Chào công chúa Linh Đan (Chíp)! Chào mừng con đến với Tuần 2: Cơ Thể Xinh Xắn & Cảm Xúc! Chọn một chặng bên dưới để chơi nhé! 💖
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MÀN HÌNH CHÍNH: BẢN ĐỒ VƯƠNG QUỐC TUẦN 2
+    ====================================================== -->
+    <main id="view-home" class="view active">
+      <div class="hero-banner">
+        <h1>✨ Cơ Thể Xinh Xắn & Cảm Xúc (Tuần 2) ✨</h1>
+        <p>Bé Linh Đan (Chíp) chọn 1 chặng mỗi ngày để vừa chơi vừa học thật vui nhé!</p>
+      </div>
+      <div class="map-grid" id="mapGrid"></div>
+    </main>
+
+    <!-- =====================================================
+         CHẶNG NGÀY 1: KHUÔN MẶT XINH (EYES, NOSE, MOUTH, EARS)
+    ====================================================== -->
+    <section id="view-day1" class="view">
+      <div class="stage-header">
+        <h2>👸 Ngày 1: Khuôn Mặt Xinh</h2>
+        <div class="mode-switch">
+          <button class="mode-btn active" id="d1-tab-a" onclick="setDay1Mode('a')">📖 Khám phá & TPR</button>
+          <button class="mode-btn" id="d1-tab-b" onclick="setDay1Mode('b')">🎮 Thử thách "Touch your...!"</button>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div id="d1-morph-bar" class="voice-morph-bar">
+          <button class="morph-btn active" id="morph-bear" onclick="setDay1Morph('bear')">🐻 Gấu bông ấm áp</button>
+          <button class="morph-btn" id="morph-fairy" onclick="setDay1Morph('fairy')">🧚 Nàng tiên thì thầm</button>
+          <button class="morph-btn" id="morph-turtle" onclick="setDay1Morph('turtle')">🐢 Chú rùa siêu chậm</button>
+        </div>
+
+        <div id="d1-prompt-bar" style="display:none; margin-bottom:12px;">
+          <h3 id="d1QuizPrompt" style="margin:0 0 10px; font-size:1.35rem; color:#d63384;">Touch your nose!</h3>
+          <button class="big-btn b-blue" onclick="speakDay1Quiz()">🔊 Nghe lại</button>
+        </div>
+
+        <div class="split-stage">
+          <!-- Khuôn mặt công chúa SVG tương tác -->
+          <div class="svg-box">
+            <svg viewBox="0 0 260 260" width="235" height="235" aria-label="Khuôn mặt công chúa">
+              <!-- Tóc sau -->
+              <circle cx="130" cy="130" r="96" fill="#6b4226" />
+              <!-- Vương miện -->
+              <path d="M90 52 L102 24 L130 40 L158 24 L170 52 Z" fill="#ffd43b" stroke="#f08c00" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="130" cy="42" r="4" fill="#ff5ca8"/>
+              <!-- Tai (ears) -->
+              <g class="svg-hotspot" id="face-ears" onclick="onFacePartClick('ears')">
+                <circle cx="48" cy="136" r="18" fill="#ffe0cc" stroke="#f3b896" stroke-width="3"/>
+                <circle cx="48" cy="136" r="8" fill="#ffc2d4"/>
+                <circle cx="212" cy="136" r="18" fill="#ffe0cc" stroke="#f3b896" stroke-width="3"/>
+                <circle cx="212" cy="136" r="8" fill="#ffc2d4"/>
+              </g>
+              <!-- Mặt -->
+              <circle cx="130" cy="136" r="78" fill="#ffe4d1" stroke="#f5c2a3" stroke-width="3"/>
+              <!-- Tóc mái -->
+              <path d="M54 118 Q85 68 130 82 Q175 68 206 118 Q185 52 130 52 Q75 52 54 118 Z" fill="#6b4226"/>
+              <!-- Má hồng -->
+              <ellipse cx="86" cy="154" rx="14" ry="8" fill="#ff9ec4" opacity="0.55"/>
+              <ellipse cx="174" cy="154" rx="14" ry="8" fill="#ff9ec4" opacity="0.55"/>
+              <!-- Mắt (eyes) -->
+              <g class="svg-hotspot" id="face-eyes" onclick="onFacePartClick('eyes')">
+                <circle cx="98" cy="126" r="15" fill="#fff"/>
+                <circle cx="98" cy="126" r="9" fill="#4a2e5c"/>
+                <circle cx="101" cy="122" r="3" fill="#fff"/>
+                <circle cx="162" cy="126" r="15" fill="#fff"/>
+                <circle cx="162" cy="126" r="9" fill="#4a2e5c"/>
+                <circle cx="165" cy="122" r="3" fill="#fff"/>
+              </g>
+              <!-- Mũi (nose) -->
+              <g class="svg-hotspot" id="face-nose" onclick="onFacePartClick('nose')">
+                <circle cx="130" cy="148" r="12" fill="#ffad87" stroke="#f08c63" stroke-width="2"/>
+                <circle cx="127" cy="145" r="3" fill="#fff" opacity="0.7"/>
+              </g>
+              <!-- Miệng (mouth) -->
+              <g class="svg-hotspot" id="face-mouth" onclick="onFacePartClick('mouth')">
+                <path d="M105 170 Q130 198 155 170 Q130 180 105 170 Z" fill="#ff5ca8" stroke="#d63384" stroke-width="2.5"/>
+              </g>
+            </svg>
+            <div style="font-size:0.88rem; font-weight:800; color:var(--text-soft); margin-top:4px;">👆 Chạm trực tiếp lên Mắt, Mũi, Miệng, Tai nhé Chíp!</div>
+          </div>
+
+          <!-- 4 Thẻ từ bên cạnh -->
+          <div class="cards-grid" id="d1Cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CHẶNG NGÀY 2: VŨ ĐIỆU CƠ THỂ (HEAD, HANDS, KNEES, TOES)
+    ====================================================== -->
+    <section id="view-day2" class="view">
+      <div class="stage-header">
+        <h2>🩰 Ngày 2: Vũ Điệu Cơ Thể</h2>
+        <div class="mode-switch">
+          <button class="mode-btn active" id="d2-tab-a" onclick="setDay2Mode('a')">📖 Khám phá & Nhịp điệu</button>
+          <button class="mode-btn" id="d2-tab-b" onclick="setDay2Mode('b')">⭐ Vũ Điệu Ngôi Sao</button>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div id="d2-rhythm-bar" style="margin-bottom:12px;">
+          <button class="big-btn b-purple" onclick="playBodyRhythm()">🎵 Hát nhịp điệu Head - Hands - Knees - Toes</button>
+        </div>
+        <div id="d2-quiz-bar" style="display:none; margin-bottom:12px;">
+          <h3 id="d2QuizPrompt" style="margin:0 0 10px; font-size:1.35rem; color:#6741d9;">Touch your head!</h3>
+          <button class="big-btn b-blue" onclick="speakDay2Quiz()">🔊 Nghe lại</button>
+        </div>
+
+        <div class="split-stage">
+          <!-- Gấu bông toàn thân SVG -->
+          <div class="svg-box">
+            <svg id="d2TeddySvg" viewBox="0 0 260 300" width="230" height="265" aria-label="Gấu bông toàn thân">
+              <!-- Đầu (head) -->
+              <g class="svg-hotspot" id="body-head" onclick="onBodyPartClick('head')">
+                <circle cx="88" cy="48" r="20" fill="#c68642" stroke="#8d5524" stroke-width="3"/>
+                <circle cx="88" cy="48" r="10" fill="#ffd6e7"/>
+                <circle cx="172" cy="48" r="20" fill="#c68642" stroke="#8d5524" stroke-width="3"/>
+                <circle cx="172" cy="48" r="10" fill="#ffd6e7"/>
+                <circle cx="130" cy="82" r="46" fill="#d99b52" stroke="#8d5524" stroke-width="3"/>
+                <ellipse cx="130" cy="96" rx="20" ry="15" fill="#fff0db"/>
+                <circle cx="114" cy="76" r="5" fill="#4a2e5c"/>
+                <circle cx="146" cy="76" r="5" fill="#4a2e5c"/>
+                <ellipse cx="130" cy="91" rx="7" ry="5" fill="#5c3317"/>
+                <path d="M122 100 Q130 108 138 100" fill="none" stroke="#5c3317" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <!-- Thân áo hồng -->
+              <ellipse cx="130" cy="176" rx="48" ry="56" fill="#ff85c0" stroke="#d63384" stroke-width="3"/>
+              <text x="130" y="184" text-anchor="middle" font-size="24">⭐</text>
+              <!-- Đôi tay (hands) -->
+              <g class="svg-hotspot" id="body-hands" onclick="onBodyPartClick('hands')">
+                <ellipse cx="62" cy="160" rx="22" ry="15" transform="rotate(-20 62 160)" fill="#d99b52" stroke="#8d5524" stroke-width="3"/>
+                <ellipse cx="198" cy="160" rx="22" ry="15" transform="rotate(20 198 160)" fill="#d99b52" stroke="#8d5524" stroke-width="3"/>
+                <circle cx="48" cy="164" r="9" fill="#ffd6e7"/>
+                <circle cx="212" cy="164" r="9" fill="#ffd6e7"/>
+              </g>
+              <!-- Chân -->
+              <rect x="92" y="218" width="28" height="48" rx="14" fill="#d99b52" stroke="#8d5524" stroke-width="3"/>
+              <rect x="140" y="218" width="28" height="48" rx="14" fill="#d99b52" stroke="#8d5524" stroke-width="3"/>
+              <!-- Đầu gối (knees) -->
+              <g class="svg-hotspot" id="body-knees" onclick="onBodyPartClick('knees')">
+                <circle cx="106" cy="240" r="13" fill="#fff3bf" stroke="#fab005" stroke-width="3"/>
+                <circle cx="154" cy="240" r="13" fill="#fff3bf" stroke="#fab005" stroke-width="3"/>
+              </g>
+              <!-- Ngón chân (toes) -->
+              <g class="svg-hotspot" id="body-toes" onclick="onBodyPartClick('toes')">
+                <ellipse cx="100" cy="274" rx="22" ry="14" fill="#c68642" stroke="#8d5524" stroke-width="3"/>
+                <circle cx="88" cy="272" r="4" fill="#ffd6e7"/>
+                <circle cx="98" cy="269" r="4" fill="#ffd6e7"/>
+                <circle cx="108" cy="272" r="4" fill="#ffd6e7"/>
+                <ellipse cx="160" cy="274" rx="22" ry="14" fill="#c68642" stroke="#8d5524" stroke-width="3"/>
+                <circle cx="152" cy="272" r="4" fill="#ffd6e7"/>
+                <circle cx="162" cy="269" r="4" fill="#ffd6e7"/>
+                <circle cx="172" cy="272" r="4" fill="#ffd6e7"/>
+              </g>
+            </svg>
+            <div style="font-size:0.88rem; font-weight:800; color:var(--text-soft);">👆 Chạm vào Đầu, Tay, Đầu gối, Ngón chân của bạn Gấu nhé!</div>
+          </div>
+
+          <div class="cards-grid" id="d2Cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CHẶNG NGÀY 3: CHIẾC GƯƠNG THẦN (ÔN 8 BỘ PHẬN CƠ THỂ)
+    ====================================================== -->
+    <section id="view-day3" class="view">
+      <div class="stage-header">
+        <h2>🪞 Ngày 3: Chiếc Gương Thần (Ôn 8 Bộ Phận)</h2>
+      </div>
+      <div class="game-card">
+        <div class="mirror-frame" id="d3Mirror">
+          <div style="font-size:3.2rem;">🧚‍♀️✨</div>
+          <h3 id="d3Prompt" style="margin:6px 0 10px; font-size:1.22rem; color:#6741d9;">Mirror, mirror! Touch your nose!</h3>
+          <button class="big-btn b-purple" onclick="speakDay3Quiz()">🔊 Nghe Gương Thần</button>
+        </div>
+        <div style="font-weight:900; color:var(--text-soft); margin-bottom:6px;">Lượt <span id="d3RoundNum">1</span> / 6</div>
+        <div class="cards-grid-4" id="d3Choices"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CHẶNG NGÀY 4: KHU VƯỜN CẢM XÚC (HAPPY, SAD, SLEEPY, HUNGRY)
+    ====================================================== -->
+    <section id="view-day4" class="view">
+      <div class="stage-header">
+        <h2>🌈 Ngày 4: Khu Vườn Cảm Xúc</h2>
+        <div class="mode-switch">
+          <button class="mode-btn active" id="d4-tab-a" onclick="setDay4Mode('a')">📖 Khám phá 4 Cảm Xúc</button>
+          <button class="mode-btn" id="d4-tab-b" onclick="setDay4Mode('b')">🧸 Chăm Sóc Bạn Gấu</button>
+        </div>
+      </div>
+
+      <div id="d4-learn" class="game-card">
+        <p style="font-weight:800; margin:0 0 8px;">Chạm vào từng thẻ cảm xúc để nghe mẫu câu <em>"I'm happy!"</em> và bắt chước nhé!</p>
+        <div class="cards-grid-4" id="d4LearnGrid"></div>
+      </div>
+
+      <div id="d4-care" class="game-card" style="display:none;">
+        <div style="font-size:4.5rem;" id="d4BearFace">🧸😋</div>
+        <h3 id="d4CarePrompt" style="margin:6px 0 10px; font-size:1.3rem; color:#d63384;">Gấu Teddy nói: "I'm hungry!"</h3>
+        <button class="big-btn b-blue" onclick="speakDay4Care()">🔊 Nghe Bạn Gấu</button>
+        <p style="font-weight:800; margin:12px 0 4px; color:var(--text-soft);">Bé Chíp chọn món đồ giúp bạn Gấu nhé:</p>
+        <div class="cards-grid-4" id="d4CareChoices"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CHẶNG NGÀY 5: BÁC SĨ NHÍ LINH ĐAN (CƠ THỂ + CẢM XÚC + MÀU TUẦN 1)
+    ====================================================== -->
+    <section id="view-day5" class="view">
+      <div class="stage-header">
+        <h2>🩺 Ngày 5: Bác Sĩ Nhí Linh Đan</h2>
+      </div>
+      <div class="game-card">
+        <div class="doctor-case-box">
+          <div style="font-weight:900; color:#6741d9; margin-bottom:4px;">Ca khám số <span id="d5CaseNum">1</span> / 5</div>
+          <h3 id="d5CaseText" style="margin:0 0 10px; font-size:1.25rem; color:#c2255c;">🧸😢 "My head hurts! I'm sad! Pink band-aid, please!"</h3>
+          <button class="big-btn b-pink" onclick="speakDay5Case()">🔊 Nghe Bệnh Nhân Gấu</button>
+        </div>
+
+        <p id="d5StepHint" style="font-weight:900; color:#1971c2; margin:8px 0;">Bước 1: Chọn đúng màu băng cá nhân bên dưới nhé Bác sĩ Chíp!</p>
+        <div class="bandaid-tray" id="d5Tray"></div>
+
+        <!-- Bệnh nhân Gấu Teddy SVG có thể dán băng cá nhân màu -->
+        <div class="svg-box" style="max-width:340px; margin:12px auto 0;">
+          <svg id="d5TeddySvg" viewBox="0 0 260 300" width="230" height="265" aria-label="Bệnh nhân Gấu Teddy">
+            <!-- Đầu (head) -->
+            <g class="svg-hotspot" id="doc-head" onclick="onDoctorBodyClick('head')">
+              <circle cx="130" cy="82" r="46" fill="#d99b52" stroke="#8d5524" stroke-width="3"/>
+              <ellipse cx="130" cy="96" rx="20" ry="15" fill="#fff0db"/>
+              <circle cx="114" cy="76" r="5" fill="#4a2e5c"/>
+              <circle cx="146" cy="76" r="5" fill="#4a2e5c"/>
+              <path id="docMouth" d="M120 106 Q130 98 140 106" fill="none" stroke="#5c3317" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <!-- Tai (ears) -->
+            <g class="svg-hotspot" id="doc-ears" onclick="onDoctorBodyClick('ears')">
+              <circle cx="88" cy="48" r="20" fill="#c68642" stroke="#8d5524" stroke-width="3"/>
+              <circle cx="88" cy="48" r="10" fill="#ffd6e7"/>
+              <circle cx="172" cy="48" r="20" fill="#c68642" stroke="#8d5524" stroke-width="3"/>
+              <circle cx="172" cy="48" r="10" fill="#ffd6e7"/>
+            </g>
+            <!-- Mũi (nose) -->
+            <g class="svg-hotspot" id="doc-nose" onclick="onDoctorBodyClick('nose')">
+              <ellipse cx="130" cy="91" rx="10" ry="7" fill="#5c3317"/>
+            </g>
+            <!-- Thân -->
+            <ellipse cx="130" cy="176" rx="48" ry="56" fill="#d0ebff" stroke="#339af0" stroke-width="3"/>
+            <text x="130" y="184" text-anchor="middle" font-size="24">🩺</text>
+            <!-- Tay (hands) -->
+            <g class="svg-hotspot" id="doc-hands" onclick="onDoctorBodyClick('hands')">
+              <ellipse cx="62" cy="160" rx="22" ry="15" transform="rotate(-20 62 160)" fill="#d99b52" stroke="#8d5524" stroke-width="3"/>
+              <ellipse cx="198" cy="160" rx="22" ry="15" transform="rotate(20 198 160)" fill="#d99b52" stroke="#8d5524" stroke-width="3"/>
+            </g>
+            <!-- Chân & Đầu gối (knees) -->
+            <rect x="92" y="218" width="28" height="58" rx="14" fill="#d99b52" stroke="#8d5524" stroke-width="3"/>
+            <rect x="140" y="218" width="28" height="58" rx="14" fill="#d99b52" stroke="#8d5524" stroke-width="3"/>
+            <g class="svg-hotspot" id="doc-knees" onclick="onDoctorBodyClick('knees')">
+              <circle cx="106" cy="244" r="14" fill="#fff3bf" stroke="#fab005" stroke-width="3"/>
+              <circle cx="154" cy="244" r="14" fill="#fff3bf" stroke="#fab005" stroke-width="3"/>
+            </g>
+            <!-- Băng cá nhân dán lên vị trí bị đau -->
+            <g id="appliedBandAid" style="display:none;">
+              <rect id="baRect" x="108" y="54" width="44" height="18" rx="9" fill="#ff6b9e" stroke="#fff" stroke-width="2.5"/>
+              <rect id="baPad" x="123" y="57" width="14" height="12" rx="3" fill="rgba(255,255,255,0.65)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CHẶNG NGÀY 6-7: CÔ GIÁO NHỎ CHÍP (SỬA LỖI CHO GẤU TEDDY)
+    ====================================================== -->
+    <section id="view-day6" class="view">
+      <div class="stage-header">
+        <h2>🎓 Ngày 6 & 7: Cô Giáo Nhỏ Chíp</h2>
+      </div>
+      <div class="game-card">
+        <div style="font-weight:900; color:var(--text-soft); margin-bottom:8px;">Lượt <span id="d6RoundNum">1</span> / 6</div>
+        <div class="teddy-stage">
+          <div style="font-size:4.2rem;">🧸🤔 <span id="d6ShowEmoji">👀</span></div>
+          <div class="teddy-bubble" id="d6TeddySays">Gấu Teddy nói nhầm: "It's nose!" 😅</div>
+          <button class="big-btn b-orange" onclick="speakDay6Mistake()">🔊 Nghe Gấu Teddy nói nhầm</button>
+        </div>
+        <p style="font-weight:900; margin:0 0 10px;">Cô giáo Linh Đan hãy bấm vào câu sửa đúng giúp Gấu nhé!</p>
+        <div class="cards-grid-4" id="d6Choices"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. DỮ LIỆU TUẦN 2 & 12 CÂU KHEN TIẾNG VIỆT
+    ========================================================= */
+    const VI_PRAISES = [
+      "Hoan hô bé Linh Đan giỏi quá đi thôi!",
+      "Xuất sắc quá Chíp ơi! Công chúa siêu thông minh!",
+      "Tuyệt vời! Bé Linh Đan chạm chuẩn không cần chỉnh!",
+      "Bác sĩ nhí Linh Đan khám giỏi quá! Bạn Gấu vui rồi!",
+      "Quá đỉnh luôn Chíp ơi! Con nhớ bài siêu nhanh!",
+      "Đúng rồi Linh Đan ơi! Thưởng cho con một ngôi sao lấp lánh!",
+      "Ôi giỏi quá đi mất! Bé Chíp nghe tiếng Anh thật là tài!",
+      "Hoan hô cô giáo nhỏ Linh Đan! Con trả lời siêu chính xác!",
+      "Tuyệt cú mèo! Bạn Gấu bông đang nhảy múa khen bé Chíp kìa!",
+      "Chính xác rồi! Công chúa Linh Đan xứng đáng nhận pháo hoa rực rỡ!",
+      "Siêu nhân nhí Linh Đan làm tốt quá! Cố lên con nhé!",
+      "Woa, xuất sắc! Bé Chíp của chúng mình thật đáng yêu và thông minh!"
+    ];
+
+    const VOCAB_12 = [
+      { id: "eyes", group: "face", en: "eyes", vi: "Đôi mắt", emoji: "👀", ipa: "/aɪz/", slow: "ai - z", tpr: "Chớp chớp đôi mắt thật xinh", sentence: "Touch your eyes!" },
+      { id: "nose", group: "face", en: "nose", vi: "Cái mũi", emoji: "👃", ipa: "/noʊz/", slow: "nâu - z", tpr: "Chạm nhẹ ngón tay vào đầu mũi", sentence: "Touch your nose!" },
+      { id: "mouth", group: "face", en: "mouth", vi: "Cái miệng", emoji: "👄", ipa: "/maʊθ/", slow: "mao - th", tpr: "Mở miệng cười thật tươi", sentence: "Touch your mouth!" },
+      { id: "ears", group: "face", en: "ears", vi: "Đôi tai", emoji: "👂", ipa: "/ɪərz/", slow: "ia - z", tpr: "Hai tay chạm nhẹ vào đôi tai", sentence: "Touch your ears!" },
+      { id: "head", group: "body", en: "head", vi: "Cái đầu", emoji: "👧", ipa: "/hed/", slow: "hét - đ", tpr: "Hai tay đặt lên đầu lắc nhẹ", sentence: "Touch your head!" },
+      { id: "hands", group: "body", en: "hands", vi: "Đôi tay", emoji: "🙌", ipa: "/hændz/", slow: "hen - dz", tpr: "Giơ cao hai tay vỗ bộp bộp", sentence: "Clap your hands!" },
+      { id: "knees", group: "body", en: "knees", vi: "Đầu gối", emoji: "🦵", ipa: "/niːz/", slow: "ni - z", tpr: "Cúi nhẹ chạm tay vào đầu gối", sentence: "Touch your knees!" },
+      { id: "toes", group: "body", en: "toes", vi: "Ngón chân", emoji: "🦶", ipa: "/toʊz/", slow: "tâu - z", tpr: "Cúi chạm ngón chân nhún nhảy", sentence: "Touch your toes!" },
+      { id: "happy", group: "emotion", en: "happy", vi: "Vui vẻ", emoji: "😊", ipa: "/ˈhæp.i/", slow: "hép - pi", tpr: "Cười toe toét, hai tay chỉ lên má", sentence: "I'm happy!", careEmoji: "🎵", careLabel: "Nhảy múa cùng Gấu" },
+      { id: "sad", group: "emotion", en: "sad", vi: "Buồn bã", emoji: "😢", ipa: "/sæd/", slow: "xét - đ", tpr: "Xịu mặt giả vờ lau nước mắt", sentence: "I'm sad!", careEmoji: "🎈", careLabel: "Tặng bóng bay & ôm Gấu" },
+      { id: "sleepy", group: "emotion", en: "sleepy", vi: "Buồn ngủ", emoji: "😴", ipa: "/ˈsliː.pi/", slow: "sờ-li - pi", tpr: "Chắp hai tay nghiêng má ngáp ngủ", sentence: "I'm sleepy!", careEmoji: "🛏️", careLabel: "Đưa chiếc gối êm" },
+      { id: "hungry", group: "emotion", en: "hungry", vi: "Đói bụng", emoji: "😋", ipa: "/ˈhʌŋ.ɡri/", slow: "hăng - gờ-ri", tpr: "Xoa xoa bụng tròn kêu đói", sentence: "I'm hungry!", careEmoji: "🍪", careLabel: "Tặng bánh cookie ngon" }
+    ];
+
+    const BAND_AID_COLORS = [
+      { id: "red", en: "Red", vi: "Đỏ", hex: "#ff4d4f" },
+      { id: "pink", en: "Pink", vi: "Hồng", hex: "#ff6b9e" },
+      { id: "yellow", en: "Yellow", vi: "Vàng", hex: "#fab005" },
+      { id: "blue", en: "Blue", vi: "Xanh dương", hex: "#339af0" },
+      { id: "green", en: "Green", vi: "Xanh lá", hex: "#40c057" },
+      { id: "purple", en: "Purple", vi: "Tím", hex: "#9b6bff" }
+    ];
+
+    const STAGES = [
+      { id: "day1", day: "Ngày 1", title: "Khuôn Mặt Xinh", sub: "eyes, nose, mouth, ears", icon: "👸", cls: "s-d1", sticker: "👑", stickerName: "Vương Miện Công Chúa" },
+      { id: "day2", day: "Ngày 2", title: "Vũ Điệu Cơ Thể", sub: "head, hands, knees, toes", icon: "🩰", cls: "s-d2", sticker: "🩰", stickerName: "Đôi Giày Vũ Công" },
+      { id: "day3", day: "Ngày 3", title: "Chiếc Gương Thần", sub: "Ôn 8 bộ phận cơ thể", icon: "🪞", cls: "s-d3", sticker: "🪞", stickerName: "Chiếc Gương Thần Kỳ" },
+      { id: "day4", day: "Ngày 4", title: "Khu Vườn Cảm Xúc", sub: "happy, sad, sleepy, hungry", icon: "🌈", cls: "s-d4", sticker: "🌈", stickerName: "Trái Tim Cảm Xúc" },
+      { id: "day5", day: "Ngày 5", title: "Bác Sĩ Nhí Linh Đan", sub: "Cơ thể + Cảm xúc + Màu Tuần 1", icon: "🩺", cls: "s-d5", sticker: "🩺", stickerName: "Ống Nghe Bác Sĩ Nhí" },
+      { id: "day6", day: "Ngày 6-7", title: "Cô Giáo Nhỏ Chíp", sub: "Sửa lỗi vui nhộn cho Gấu Teddy", icon: "🎓", cls: "s-d6", sticker: "🎓", stickerName: "Cúp Cô Giáo Nhỏ" }
+    ];
+
+    const STORAGE_KEY = "vuong_quoc_tuan_2_linh_dan_v1";
+
+    let progress = {
+      stars: 0,
+      stageStars: { day1: 0, day2: 0, day3: 0, day4: 0, day5: 0, day6: 0 },
+      unlockedStickers: []
+    };
+
+    const state = {
+      soundOn: true,
+      slowSpeed: true,
+      d1Mode: "a", d1Morph: "bear", d1Queue: [], d1Idx: 0, d1Locked: false,
+      d2Mode: "a", d2Queue: [], d2Idx: 0, d2Locked: false,
+      d3Queue: [], d3Idx: 0, d3Locked: false,
+      d4Mode: "a", d4Queue: [], d4Idx: 0, d4Locked: false,
+      d5Cases: [], d5Idx: 0, d5SelectedColor: null, d5Locked: false,
+      d6Queue: [], d6Idx: 0, d6True: null, d6Fake: null, d6Locked: false,
+      pendingHighFiveStage: null
+    };
+
+    /* =========================================================
+       2. LƯU TRỮ LOCALSTORAGE
+    ========================================================= */
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) progress = { ...progress, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+    }
+
+    /* =========================================================
+       3. WEB AUDIO API & HÀNG ĐỢI GIỌNG NÓI EN -> VI
+    ========================================================= */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playPop() {
+      if (!state.soundOn) return;
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(480, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(860, ctx.currentTime + 0.08);
+        g.gain.setValueAtTime(0.16, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.11);
+      } catch (e) {}
+    }
+
+    function playWin() {
+      if (!state.soundOn) return;
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "triangle";
+          const t = ctx.currentTime + i * 0.08;
+          o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.18, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + 0.28);
+        });
+      } catch (e) {}
+    }
+
+    function playBoing() {
+      if (!state.soundOn) return;
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(290, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(195, ctx.currentTime + 0.12);
+        o.frequency.exponentialRampToValueAtTime(260, ctx.currentTime + 0.24);
+        g.gain.setValueAtTime(0.16, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.28);
+      } catch (e) {}
+    }
+
+    let speechTimer = null;
+    function speakQueue(items) {
+      if (!state.soundOn || !("speechSynthesis" in window)) return;
+      try {
+        clearTimeout(speechTimer);
+        window.speechSynthesis.cancel();
+        let i = 0;
+        function next() {
+          if (i >= items.length) return;
+          const it = items[i++];
+          const u = new SpeechSynthesisUtterance(it.text);
+          u.lang = it.lang || "en-US";
+          if (it.lang === "vi-VN") {
+            u.rate = 0.96;
+            u.pitch = 1.12;
+          } else {
+            u.rate = it.rate !== undefined ? it.rate : (state.slowSpeed ? 0.76 : 0.96);
+            u.pitch = it.pitch !== undefined ? it.pitch : 1.06;
+            if (it.volume !== undefined) u.volume = it.volume;
+          }
+          let doneFlag = false;
+          const done = () => {
+            if (doneFlag) return;
+            doneFlag = true;
+            clearTimeout(speechTimer);
+            setTimeout(next, 140);
+          };
+          u.onend = done;
+          u.onerror = done;
+          speechTimer = setTimeout(done, Math.max(1400, it.text.length * 95));
+          window.speechSynthesis.speak(u);
+        }
+        next();
+      } catch (e) {}
+    }
+
+    function speakEn(text, opts = {}) {
+      speakQueue([{ text, lang: "en-US", ...opts }]);
+    }
+
+    function randomPraise(customPraise) {
+      return customPraise || VI_PRAISES[Math.floor(Math.random() * VI_PRAISES.length)];
+    }
+
+    function celebrateSuccess(enText, customVi) {
+      const viText = randomPraise(customVi);
+      playWin();
+      launchConfetti(65);
+      addStar(1);
+      setMascot(viText, true);
+      speakQueue([
+        { text: enText, lang: "en-US" },
+        { text: viText, lang: "vi-VN" }
+      ]);
+    }
+
+    function gentleRetry(enRetryText) {
+      playBoing();
+      setMascot("Chíp ơi, mình cùng nghe lại xem bạn ấy gọi gì nhé! 💕", false);
+      if (enRetryText) setTimeout(() => speakEn(enRetryText), 420);
+    }
+
+    /* =========================================================
+       4. PHÁO GIẤY & LINH VẬT
+    ========================================================= */
+    const cCanvas = document.getElementById("confettiCanvas");
+    const cCtx = cCanvas.getContext("2d");
+    let particles = [], cRunning = false;
+
+    function resizeConfetti() {
+      cCanvas.width = window.innerWidth;
+      cCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 65) {
+      const cols = ["#ff5ca8", "#ffd43b", "#4dabf7", "#9b6bff", "#20c997", "#ff922b"];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * cCanvas.width,
+          y: -15 - Math.random() * 60,
+          w: 8 + Math.random() * 6,
+          h: 6 + Math.random() * 6,
+          c: cols[Math.floor(Math.random() * cols.length)],
+          vx: (Math.random() - 0.5) * 5,
+          vy: 2.5 + Math.random() * 4.5,
+          r: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 10
+        });
+      }
+      if (!cRunning) { cRunning = true; tickConfetti(); }
+    }
+
+    function tickConfetti() {
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.r += p.vr; p.vy += 0.06;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.r * Math.PI / 180);
+        cCtx.fillStyle = p.c;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+      particles = particles.filter(p => p.y < cCanvas.height + 25);
+      if (particles.length > 0) requestAnimationFrame(tickConfetti);
+      else { cRunning = false; cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height); }
+    }
+
+    function setMascot(text, isPraise) {
+      const sp = document.getElementById("mascotSpeech");
+      const av = document.getElementById("mascotAvatar");
+      sp.textContent = text;
+      sp.classList.toggle("praise-ribbon", !!isPraise);
+      if (isPraise) {
+        av.classList.remove("dance");
+        void av.offsetWidth;
+        av.classList.add("dance");
+      }
+    }
+
+    function mascotGreet() {
+      playPop();
+      launchConfetti(30);
+      setMascot("Hoan hô bé Linh Đan (Chíp)! Hôm nay con thật vui vẻ và xinh xắn! 💖", true);
+      speakQueue([
+        { text: "Hello! I'm happy!", lang: "en-US" },
+        { text: "Chào công chúa Linh Đan xinh đẹp nhé!", lang: "vi-VN" }
+      ]);
+    }
+
+    /* =========================================================
+       5. ĐIỀU KHIỂN CHUNG, SAO, STICKER & HIGH-FIVE
+    ========================================================= */
+    function updateTopUI() {
+      document.getElementById("starCount").textContent = progress.stars;
+      document.getElementById("btnStickers").textContent = `🎁 Sticker (${progress.unlockedStickers.length}/6)`;
+    }
+
+    function addStar(n = 1) {
+      progress.stars += n;
+      saveProgress();
+      updateTopUI();
+    }
+
+    function toggleSpeed() {
+      state.slowSpeed = !state.slowSpeed;
+      document.getElementById("btnSpeed").textContent = state.slowSpeed ? "🐢 Chậm rõ" : "🐰 Tự nhiên";
+      playPop();
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      const btn = document.getElementById("btnSound");
+      btn.textContent = state.soundOn ? "🔊 Âm thanh" : "🔇 Đang tắt";
+      btn.classList.toggle("muted", !state.soundOn);
+      if (state.soundOn) playPop();
+    }
+
+    function goHome() {
+      playPop();
+      showView("home");
+      renderMap();
+      setMascot("Bé Chíp chọn một chặng trong Bản Đồ Tuần 2 để tiếp tục phiêu lưu nhé! ✨", false);
+    }
+
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + id).classList.add("active");
+      document.getElementById("btnHome").style.display = id === "home" ? "none" : "inline-flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderMap() {
+      const grid = document.getElementById("mapGrid");
+      grid.innerHTML = "";
+      STAGES.forEach(st => {
+        const earned = progress.stageStars[st.id] || 0;
+        const starsHtml = "⭐".repeat(earned) + "☆".repeat(Math.max(0, 3 - earned));
+        const card = document.createElement("div");
+        card.className = "stage-card " + st.cls;
+        card.innerHTML = `
+          <div class="stage-icon">${st.icon}</div>
+          <div class="stage-info">
+            <span class="stage-day">${st.day}</span>
+            <h2>${st.title}</h2>
+            <p>${st.sub}</p>
+            <div class="stage-stars">${starsHtml}</div>
+          </div>
+        `;
+        card.onclick = () => openStage(st.id);
+        grid.appendChild(card);
+      });
+    }
+
+    function openStage(id) {
+      playPop();
+      showView(id);
+      if (id === "day1") { initDay1(); setDay1Mode("a"); }
+      if (id === "day2") { initDay2(); setDay2Mode("a"); }
+      if (id === "day3") { startDay3(); }
+      if (id === "day4") { initDay4Learn(); setDay4Mode("a"); }
+      if (id === "day5") { startDay5(); }
+      if (id === "day6") { startDay6(); }
+    }
+
+    function openHighFive(stageId) {
+      state.pendingHighFiveStage = stageId;
+      document.getElementById("hfButton").style.display = "flex";
+      document.getElementById("hfRewardBox").style.display = "none";
+      document.getElementById("highFiveModal").classList.add("show");
+    }
+
+    function triggerHighFive() {
+      const stageId = state.pendingHighFiveStage;
+      const st = STAGES.find(x => x.id === stageId);
+      progress.stageStars[stageId] = 3;
+      if (!progress.unlockedStickers.includes(stageId)) {
+        progress.unlockedStickers.push(stageId);
+      }
+      addStar(3);
+      saveProgress();
+      updateTopUI();
+
+      playWin();
+      launchConfetti(100);
+      document.getElementById("hfButton").style.display = "none";
+      document.getElementById("hfRewardBox").style.display = "block";
+      document.getElementById("hfStickerEmoji").textContent = st.sticker;
+      document.getElementById("hfStickerName").textContent = `Đã mở khóa Sticker: ${st.stickerName}!`;
+
+      speakQueue([
+        { text: "High five! Good job!", lang: "en-US" },
+        { text: `Hoan hô Linh Đan! Con đã hoàn thành xuất sắc ${st.day} và nhận được Sticker ${st.stickerName}!`, lang: "vi-VN" }
+      ]);
+    }
+
+    function closeHighFiveAndGoHome() {
+      document.getElementById("highFiveModal").classList.remove("show");
+      goHome();
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getVocab(id) { return VOCAB_12.find(v => v.id === id); }
+
+    /* =========================================================
+       6. CHẶNG NGÀY 1: KHUÔN MẶT XINH (EYES, NOSE, MOUTH, EARS)
+    ========================================================= */
+    const FACE_ITEMS = VOCAB_12.filter(v => v.group === "face");
+
+    function initDay1() {
+      const wrap = document.getElementById("d1Cards");
+      wrap.innerHTML = "";
+      FACE_ITEMS.forEach(item => {
+        const c = document.createElement("div");
+        c.className = "learn-card";
+        c.id = "d1-card-" + item.id;
+        c.innerHTML = `
+          <div class="learn-emoji">${item.emoji}</div>
+          <div class="learn-en">${item.en}</div>
+          <div class="learn-vi">${item.vi}</div>
+          <div class="learn-tpr">🤸 ${item.tpr}</div>
+        `;
+        c.onclick = () => onFacePartClick(item.id);
+        wrap.appendChild(c);
+      });
+    }
+
+    function setDay1Morph(m) {
+      state.d1Morph = m;
+      ["bear", "fairy", "turtle"].forEach(k => {
+        document.getElementById("morph-" + k).classList.toggle("active", k === m);
+      });
+      playPop();
+    }
+
+    function getMorphOpts() {
+      if (state.d1Morph === "fairy") return { rate: 0.88, pitch: 1.5, volume: 0.72 };
+      if (state.d1Morph === "turtle") return { rate: 0.55, pitch: 0.95, volume: 1 };
+      return { rate: 0.82, pitch: 1.05, volume: 1 };
+    }
+
+    function setDay1Mode(mode) {
+      state.d1Mode = mode;
+      document.getElementById("d1-tab-a").classList.toggle("active", mode === "a");
+      document.getElementById("d1-tab-b").classList.toggle("active", mode === "b");
+      document.getElementById("d1-morph-bar").style.display = mode === "a" ? "flex" : "none";
+      document.getElementById("d1-prompt-bar").style.display = mode === "b" ? "block" : "none";
+      if (mode === "b") {
+        state.d1Queue = shuffle(FACE_ITEMS);
+        state.d1Idx = 0;
+        loadDay1Quiz();
+      }
+    }
+
+    function loadDay1Quiz() {
+      if (state.d1Idx >= state.d1Queue.length) { openHighFive("day1"); return; }
+      state.d1Locked = false;
+      const target = state.d1Queue[state.d1Idx];
+      document.getElementById("d1QuizPrompt").textContent = `Touch your ${target.en}! (Lượt ${state.d1Idx + 1}/4)`;
+      speakDay1Quiz();
+    }
+
+    function speakDay1Quiz() {
+      const target = state.d1Queue[state.d1Idx];
+      if (target) speakEn(`Touch your ${target.en}!`);
+    }
+
+    function highlightFaceSvg(partId) {
+      FACE_ITEMS.forEach(f => document.getElementById("face-" + f.id).classList.remove("glow"));
+      const el = document.getElementById("face-" + partId);
+      if (el) {
+        el.classList.add("glow");
+        setTimeout(() => el.classList.remove("glow"), 900);
+      }
+    }
+
+    function onFacePartClick(partId) {
+      const item = getVocab(partId);
+      const card = document.getElementById("d1-card-" + partId);
+      if (state.d1Mode === "a") {
+        playPop();
+        highlightFaceSvg(partId);
+        card.classList.add("win-pop");
+        setTimeout(() => card.classList.remove("win-pop"), 550);
+        setMascot(`🤸 ${item.tpr} — "${item.sentence}"`, false);
+        speakEn(`${item.en}! ${item.sentence}`, getMorphOpts());
+      } else {
+        if (state.d1Locked) return;
+        const target = state.d1Queue[state.d1Idx];
+        if (partId === target.id) {
+          state.d1Locked = true;
+          highlightFaceSvg(partId);
+          card.classList.add("win-pop");
+          setTimeout(() => card.classList.remove("win-pop"), 700);
+          celebrateSuccess(`Yes! ${item.en}!`);
+          state.d1Idx++;
+          setTimeout(loadDay1Quiz, 2800);
+        } else {
+          card.classList.remove("wobble-warm"); void card.offsetWidth; card.classList.add("wobble-warm");
+          gentleRetry(`Touch your ${target.en}!`);
+        }
+      }
+    }
+
+    /* =========================================================
+       7. CHẶNG NGÀY 2: VŨ ĐIỆU CƠ THỂ (HEAD, HANDS, KNEES, TOES)
+    ========================================================= */
+    const BODY_ITEMS = VOCAB_12.filter(v => v.group === "body");
+
+    function initDay2() {
+      const wrap = document.getElementById("d2Cards");
+      wrap.innerHTML = "";
+      BODY_ITEMS.forEach(item => {
+        const c = document.createElement("div");
+        c.className = "learn-card";
+        c.id = "d2-card-" + item.id;
+        c.innerHTML = `
+          <div class="learn-emoji">${item.emoji}</div>
+          <div class="learn-en">${item.en}</div>
+          <div class="learn-vi">${item.vi}</div>
+          <div class="learn-tpr">🤸 ${item.tpr}</div>
+        `;
+        c.onclick = () => onBodyPartClick(item.id);
+        wrap.appendChild(c);
+      });
+    }
+
+    function setDay2Mode(mode) {
+      state.d2Mode = mode;
+      document.getElementById("d2-tab-a").classList.toggle("active", mode === "a");
+      document.getElementById("d2-tab-b").classList.toggle("active", mode === "b");
+      document.getElementById("d2-rhythm-bar").style.display = mode === "a" ? "block" : "none";
+      document.getElementById("d2-quiz-bar").style.display = mode === "b" ? "block" : "none";
+      if (mode === "b") {
+        state.d2Queue = shuffle(BODY_ITEMS);
+        state.d2Idx = 0;
+        loadDay2Quiz();
+      }
+    }
+
+    function highlightBodySvg(partId) {
+      BODY_ITEMS.forEach(b => document.getElementById("body-" + b.id).classList.remove("glow"));
+      const el = document.getElementById("body-" + partId);
+      if (el) {
+        el.classList.add("glow");
+        setTimeout(() => el.classList.remove("glow"), 850);
+      }
+    }
+
+    function playBodyRhythm() {
+      playPop();
+      const seq = ["head", "hands", "knees", "toes"];
+      setMascot("🎵 Cùng nhún nhảy theo nhịp: Head — Hands — Knees — Toes nhé Chíp! 🩰", true);
+      seq.forEach((id, idx) => {
+        setTimeout(() => {
+          highlightBodySvg(id);
+          playPop();
+        }, idx * 850);
+      });
+      speakEn("Head! Hands! Knees! And toes! Head, hands, knees and toes!");
+    }
+
+    function loadDay2Quiz() {
+      if (state.d2Idx >= state.d2Queue.length) { openHighFive("day2"); return; }
+      state.d2Locked = false;
+      const target = state.d2Queue[state.d2Idx];
+      document.getElementById("d2QuizPrompt").textContent = `Touch your ${target.en}! (Lượt ${state.d2Idx + 1}/4)`;
+      speakDay2Quiz();
+    }
+
+    function speakDay2Quiz() {
+      const target = state.d2Queue[state.d2Idx];
+      if (target) speakEn(`Touch your ${target.en}!`);
+    }
+
+    function onBodyPartClick(partId) {
+      const item = getVocab(partId);
+      const card = document.getElementById("d2-card-" + partId);
+      if (state.d2Mode === "a") {
+        playPop();
+        highlightBodySvg(partId);
+        card.classList.add("win-pop");
+        setTimeout(() => card.classList.remove("win-pop"), 550);
+        setMascot(`🤸 ${item.tpr} — "${item.sentence}"`, false);
+        speakEn(`${item.en}! ${item.sentence}`);
+      } else {
+        if (state.d2Locked) return;
+        const target = state.d2Queue[state.d2Idx];
+        if (partId === target.id) {
+          state.d2Locked = true;
+          highlightBodySvg(partId);
+          const svg = document.getElementById("d2TeddySvg");
+          svg.classList.remove("teddy-dancing"); void svg.offsetWidth; svg.classList.add("teddy-dancing");
+          card.classList.add("win-pop");
+          setTimeout(() => card.classList.remove("win-pop"), 700);
+          celebrateSuccess(`Yes! ${item.en}!`);
+          state.d2Idx++;
+          setTimeout(loadDay2Quiz, 2800);
+        } else {
+          card.classList.remove("wobble-warm"); void card.offsetWidth; card.classList.add("wobble-warm");
+          gentleRetry(`Touch your ${target.en}!`);
+        }
+      }
+    }
+
+    /* =========================================================
+       8. CHẶNG NGÀY 3: CHIẾC GƯƠNG THẦN (ÔN 8 BỘ PHẬN)
+    ========================================================= */
+    const ALL_BODY_8 = VOCAB_12.filter(v => v.group === "face" || v.group === "body");
+
+    function startDay3() {
+      state.d3Queue = shuffle(ALL_BODY_8).slice(0, 6);
+      state.d3Idx = 0;
+      loadDay3Round();
+    }
+
+    function loadDay3Round() {
+      if (state.d3Idx >= state.d3Queue.length) { openHighFive("day3"); return; }
+      state.d3Locked = false;
+      const target = state.d3Queue[state.d3Idx];
+      document.getElementById("d3RoundNum").textContent = state.d3Idx + 1;
+      document.getElementById("d3Prompt").textContent = `Mirror, mirror! Touch your ${target.en}!`;
+
+      const others = shuffle(ALL_BODY_8.filter(x => x.id !== target.id)).slice(0, 3);
+      const choices = shuffle([target, ...others]);
+
+      const wrap = document.getElementById("d3Choices");
+      wrap.innerHTML = "";
+      choices.forEach(item => {
+        const c = document.createElement("div");
+        c.className = "learn-card";
+        c.innerHTML = `<div class="learn-emoji">${item.emoji}</div><div class="learn-en">${item.en}</div>`;
+        c.onclick = () => {
+          if (state.d3Locked) return;
+          if (item.id === target.id) {
+            state.d3Locked = true;
+            c.classList.add("win-pop");
+            const m = document.getElementById("d3Mirror");
+            m.classList.add("magic-glow");
+            setTimeout(() => m.classList.remove("magic-glow"), 900);
+            celebrateSuccess(`Yes! ${item.en}!`);
+            state.d3Idx++;
+            setTimeout(loadDay3Round, 2800);
+          } else {
+            c.classList.remove("wobble-warm"); void c.offsetWidth; c.classList.add("wobble-warm");
+            gentleRetry(`Mirror, mirror! Touch your ${target.en}!`);
+          }
+        };
+        wrap.appendChild(c);
+      });
+      speakDay3Quiz();
+    }
+
+    function speakDay3Quiz() {
+      const target = state.d3Queue[state.d3Idx];
+      if (target) speakEn(`Mirror, mirror! Touch your ${target.en}!`);
+    }
+
+    /* =========================================================
+       9. CHẶNG NGÀY 4: KHU VƯỜN CẢM XÚC
+    ========================================================= */
+    const EMOTIONS = VOCAB_12.filter(v => v.group === "emotion");
+
+    function initDay4Learn() {
+      const g = document.getElementById("d4LearnGrid");
+      g.innerHTML = "";
+      EMOTIONS.forEach(item => {
+        const c = document.createElement("div");
+        c.className = "learn-card";
+        c.innerHTML = `
+          <div class="learn-emoji">${item.emoji}</div>
+          <div class="learn-en">${item.en}</div>
+          <div class="learn-vi">${item.vi}</div>
+          <div class="learn-tpr">🤸 ${item.tpr}</div>
+        `;
+        c.onclick = () => {
+          playPop();
+          c.classList.add("win-pop");
+          setTimeout(() => c.classList.remove("win-pop"), 550);
+          setMascot(`Bé Chíp làm mặt "${item.vi}" và nói "${item.sentence}" nhé!`, false);
+          speakEn(item.sentence);
+        };
+        g.appendChild(c);
+      });
+    }
+
+    function setDay4Mode(mode) {
+      state.d4Mode = mode;
+      document.getElementById("d4-tab-a").classList.toggle("active", mode === "a");
+      document.getElementById("d4-tab-b").classList.toggle("active", mode === "b");
+      document.getElementById("d4-learn").style.display = mode === "a" ? "block" : "none";
+      document.getElementById("d4-care").style.display = mode === "b" ? "block" : "none";
+      if (mode === "b") {
+        state.d4Queue = shuffle(EMOTIONS);
+        state.d4Idx = 0;
+        loadDay4Care();
+      }
+    }
+
+    function loadDay4Care() {
+      if (state.d4Idx >= state.d4Queue.length) { openHighFive("day4"); return; }
+      state.d4Locked = false;
+      const target = state.d4Queue[state.d4Idx];
+      document.getElementById("d4BearFace").textContent = "🧸" + target.emoji;
+      document.getElementById("d4CarePrompt").textContent = `Gấu Teddy nói: "${target.sentence}"`;
+
+      const wrap = document.getElementById("d4CareChoices");
+      wrap.innerHTML = "";
+      shuffle(EMOTIONS).forEach(item => {
+        const c = document.createElement("div");
+        c.className = "learn-card";
+        c.innerHTML = `
+          <div class="learn-emoji">${item.careEmoji}</div>
+          <div class="learn-en" style="font-size:1rem;">${item.careLabel}</div>
+          <div class="learn-vi">(${item.emoji} ${item.en})</div>
+        `;
+        c.onclick = () => {
+          if (state.d4Locked) return;
+          if (item.id === target.id) {
+            state.d4Locked = true;
+            c.classList.add("win-pop");
+            document.getElementById("d4BearFace").textContent = "🧸😊✨";
+            celebrateSuccess("Thank you! I'm happy!");
+            state.d4Idx++;
+            setTimeout(loadDay4Care, 2800);
+          } else {
+            c.classList.remove("wobble-warm"); void c.offsetWidth; c.classList.add("wobble-warm");
+            gentleRetry(target.sentence);
+          }
+        };
+        wrap.appendChild(c);
+      });
+      speakDay4Care();
+    }
+
+    function speakDay4Care() {
+      const target = state.d4Queue[state.d4Idx];
+      if (target) speakEn(target.sentence);
+    }
+
+    /* =========================================================
+       10. CHẶNG NGÀY 5: BÁC SĨ NHÍ LINH ĐAN
+    ========================================================= */
+    const DOCTOR_PARTS = [
+      { id: "head", x: 108, y: 54 },
+      { id: "hands", x: 42, y: 150 },
+      { id: "knees", x: 84, y: 235 },
+      { id: "nose", x: 108, y: 82 },
+      { id: "ears", x: 66, y: 38 }
+    ];
+
+    function startDay5() {
+      const shuffledParts = shuffle(DOCTOR_PARTS);
+      const shuffledColors = shuffle(BAND_AID_COLORS);
+      state.d5Cases = shuffledParts.map((p, idx) => ({
+        part: p,
+        color: shuffledColors[idx % shuffledColors.length]
+      }));
+      state.d5Idx = 0;
+      loadDay5Case();
+    }
+
+    function loadDay5Case() {
+      if (state.d5Idx >= state.d5Cases.length) { openHighFive("day5"); return; }
+      state.d5Locked = false;
+      state.d5SelectedColor = null;
+      const cur = state.d5Cases[state.d5Idx];
+
+      document.getElementById("d5CaseNum").textContent = state.d5Idx + 1;
+      document.getElementById("d5CaseText").textContent =
+        `🧸😢 "My ${cur.part.id} hurts! I'm sad! ${cur.color.en} band-aid, please!"`;
+      document.getElementById("d5StepHint").textContent =
+        `Bước 1: Bác sĩ Chíp chọn băng cá nhân màu ${cur.color.vi} (${cur.color.en}) nhé!`;
+      document.getElementById("appliedBandAid").style.display = "none";
+      document.getElementById("docMouth").setAttribute("d", "M120 106 Q130 98 140 106"); // mặt buồn
+
+      renderBandAidTray();
+      speakDay5Case();
+    }
+
+    function speakDay5Case() {
+      const cur = state.d5Cases[state.d5Idx];
+      if (cur) speakEn(`My ${cur.part.id} hurts! I'm sad! ${cur.color.en} band-aid, please!`);
+    }
+
+    function renderBandAidTray() {
+      const tray = document.getElementById("d5Tray");
+      tray.innerHTML = "";
+      BAND_AID_COLORS.forEach(c => {
+        const b = document.createElement("button");
+        b.className = "bandaid-btn" + (state.d5SelectedColor && state.d5SelectedColor.id === c.id ? " selected" : "");
+        b.style.background = c.hex;
+        b.textContent = `🩹 ${c.en}`;
+        b.onclick = () => {
+          if (state.d5Locked) return;
+          const cur = state.d5Cases[state.d5Idx];
+          if (c.id === cur.color.id) {
+            state.d5SelectedColor = c;
+            playPop();
+            renderBandAidTray();
+            document.getElementById("d5StepHint").textContent =
+              `Bước 2: Đúng màu ${c.en} rồi! Giờ chạm vào "${cur.part.id}" trên người bạn Gấu để dán băng nhé!`;
+            speakEn(`${c.en}! Now touch my ${cur.part.id}!`);
+          } else {
+            b.classList.remove("wobble-warm"); void b.offsetWidth; b.classList.add("wobble-warm");
+            gentleRetry(`${cur.color.en} band-aid, please!`);
+          }
+        };
+        tray.appendChild(b);
+      });
+    }
+
+    function onDoctorBodyClick(partId) {
+      if (state.d5Locked) return;
+      const cur = state.d5Cases[state.d5Idx];
+      if (!state.d5SelectedColor) {
+        gentleRetry(`${cur.color.en} band-aid, please!`);
+        setMascot(`Bác sĩ Chíp chọn băng cá nhân màu ${cur.color.vi} (${cur.color.en}) ở khay trước nhé! 🩹`, false);
+        return;
+      }
+      if (partId === cur.part.id) {
+        state.d5Locked = true;
+        // Dán băng cá nhân màu lên vị trí đau & đổi mặt Gấu cười vui
+        const ba = document.getElementById("appliedBandAid");
+        document.getElementById("baRect").setAttribute("x", cur.part.x);
+        document.getElementById("baRect").setAttribute("y", cur.part.y);
+        document.getElementById("baRect").setAttribute("fill", cur.color.hex);
+        document.getElementById("baPad").setAttribute("x", cur.part.x + 15);
+        document.getElementById("baPad").setAttribute("y", cur.part.y + 3);
+        ba.style.display = "block";
+        document.getElementById("docMouth").setAttribute("d", "M118 100 Q130 112 142 100"); // cười tươi
+
+        celebrateSuccess("Thank you, Doctor! I'm happy!", "Bác sĩ nhí Linh Đan khám giỏi quá! Bạn Gấu vui rồi!");
+        state.d5Idx++;
+        setTimeout(loadDay5Case, 3100);
+      } else {
+        gentleRetry(`My ${cur.part.id} hurts! Touch my ${cur.part.id}!`);
+      }
+    }
+
+    /* =========================================================
+       11. CHẶNG NGÀY 6-7: CÔ GIÁO NHỎ CHÍP
+    ========================================================= */
+    function startDay6() {
+      state.d6Queue = shuffle(VOCAB_12).slice(0, 6);
+      state.d6Idx = 0;
+      loadDay6Round();
+    }
+
+    function loadDay6Round() {
+      if (state.d6Idx >= state.d6Queue.length) { openHighFive("day6"); return; }
+      state.d6Locked = false;
+      const trueItem = state.d6Queue[state.d6Idx];
+      const others = shuffle(VOCAB_12.filter(x => x.id !== trueItem.id));
+      const fakeItem = others[0];
+      state.d6True = trueItem;
+      state.d6Fake = fakeItem;
+
+      document.getElementById("d6RoundNum").textContent = state.d6Idx + 1;
+      document.getElementById("d6ShowEmoji").textContent = trueItem.emoji;
+      const fakeSentence = fakeItem.group === "emotion" ? `I'm ${fakeItem.en}!` : `It's ${fakeItem.en}!`;
+      document.getElementById("d6TeddySays").textContent = `Gấu Teddy nói nhầm: "${fakeSentence}" 😅`;
+
+      const choices = shuffle([trueItem, fakeItem, others[1]]);
+      const wrap = document.getElementById("d6Choices");
+      wrap.innerHTML = "";
+      choices.forEach(item => {
+        const fixText = item.group === "emotion" ? `No, Teddy! ${item.en}!` : `No, Teddy! It's ${item.en}!`;
+        const c = document.createElement("div");
+        c.className = "learn-card";
+        c.innerHTML = `<div class="learn-emoji">${item.emoji}</div><div class="learn-en" style="font-size:1.05rem;">${fixText}</div>`;
+        c.onclick = () => {
+          if (state.d6Locked) return;
+          if (item.id === trueItem.id) {
+            state.d6Locked = true;
+            c.classList.add("win-pop");
+            document.getElementById("d6TeddySays").textContent = `🧸😊 "Oops! Thank you, Teacher Linh Đan!"`;
+            celebrateSuccess("Oops! Thank you, Teacher!");
+            state.d6Idx++;
+            setTimeout(loadDay6Round, 3000);
+          } else {
+            c.classList.remove("wobble-warm"); void c.offsetWidth; c.classList.add("wobble-warm");
+            gentleRetry(`Look carefully! What is this?`);
+          }
+        };
+        wrap.appendChild(c);
+      });
+      speakDay6Mistake();
+    }
+
+    function speakDay6Mistake() {
+      if (!state.d6Fake) return;
+      const s = state.d6Fake.group === "emotion" ? `Hmm... I'm ${state.d6Fake.en}!` : `Hmm... It's ${state.d6Fake.en}!`;
+      speakEn(s);
+    }
+
+    /* =========================================================
+       12. MODALS: STICKER & GÓC BỐ MẸ
+    ========================================================= */
+    function openStickerModal() {
+      playPop();
+      const g = document.getElementById("stickerModalGrid");
+      g.innerHTML = "";
+      STAGES.forEach(st => {
+        const unlocked = progress.unlockedStickers.includes(st.id);
+        const div = document.createElement("div");
+        div.className = "sticker-card" + (unlocked ? "" : " locked");
+        div.innerHTML = `
+          <div style="font-size:2.8rem;">${st.sticker}</div>
+          <div style="font-weight:900; font-size:0.92rem; margin-top:4px;">${st.stickerName}</div>
+          <div style="font-size:0.78rem; color:var(--text-soft);">${unlocked ? "Đã nhận ✅" : st.day}</div>
+        `;
+        g.appendChild(div);
+      });
+      document.getElementById("stickerModal").classList.add("show");
+    }
+    function closeStickerModal() { document.getElementById("stickerModal").classList.remove("show"); }
+
+    function initParentVocabTable() {
+      const tbody = document.getElementById("parentVocabBody");
+      tbody.innerHTML = "";
+      VOCAB_12.forEach(v => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><button class="mini-speak-btn" onclick="speakEn('${v.en}. ${v.sentence}')">🔊</button></td>
+          <td><strong>${v.en}</strong></td>
+          <td>${v.ipa}</td>
+          <td>${v.slow}</td>
+          <td>${v.tpr}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openParentModal() {
+      playPop();
+      hideResetConfirm();
+      document.getElementById("parentModal").classList.add("show");
+    }
+    function closeParentModal() { document.getElementById("parentModal").classList.remove("show"); }
+    function showParentTab(id, btn) {
+      document.querySelectorAll(".parent-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["vocab", "moments", "rules"].forEach(t => {
+        document.getElementById("pt-" + t).style.display = t === id ? "block" : "none";
+      });
+    }
+    function showResetConfirm() {
+      document.getElementById("btnAskReset").style.display = "none";
+      document.getElementById("resetConfirmBox").style.display = "block";
+    }
+    function hideResetConfirm() {
+      document.getElementById("btnAskReset").style.display = "inline-flex";
+      document.getElementById("resetConfirmBox").style.display = "none";
+    }
+    function resetAllProgress() {
+      progress = {
+        stars: 0,
+        stageStars: { day1: 0, day2: 0, day3: 0, day4: 0, day5: 0, day6: 0 },
+        unlockedStickers: []
+      };
+      saveProgress();
+      updateTopUI();
+      renderMap();
+      closeParentModal();
+      goHome();
+    }
+
+    /* =========================================================
+       13. KHỞI TẠO KHI TẢI TRANG
+    ========================================================= */
+    window.onload = function () {
+      loadProgress();
+      updateTopUI();
+      renderMap();
+      initParentVocabTable();
+    };
+  </script>
+</body>
+</html>
