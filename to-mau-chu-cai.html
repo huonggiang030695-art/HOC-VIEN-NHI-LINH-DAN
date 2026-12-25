@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tập Tô Màu Cùng Linh Đan - Tiếng Anh Vui Nhộn</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: 'Comic Sans MS', 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #FFF5F7 0%, #E6F7FF 100%);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .header {
+      text-align: center;
+      width: 100%;
+      max-width: 720px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 4px 0;
+      font-size: 1.55rem;
+      color: #FF4D79;
+      text-shadow: 1px 1px 0px #fff;
+    }
+    .subtitle {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: #555;
+    }
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-music { background: #FFD166; color: #5C3D00; }
+    .btn-music.off { background: #D9D9D9; color: #555; }
+    .btn-clear { background: #FFFFFF; color: #FF4D79; border: 2px solid #FF4D79; }
+    .btn-speak { background: #4ECDC4; color: #FFFFFF; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      width: 100%;
+      max-width: 720px;
+    }
+    .tab-btn {
+      background: #fff;
+      border: 2px solid #A0D8EF;
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #2B6CB0;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #2B6CB0;
+      color: #fff;
+      border-color: #2B6CB0;
+      box-shadow: 0 4px 10px rgba(43,108,176,0.3);
+    }
+
+    .board {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 16px;
+      width: 100%;
+      max-width: 720px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      text-align: center;
+      border: 4px solid #FFE4EC;
+    }
+    .word-banner {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #FF6B35;
+      margin-bottom: 6px;
+      min-height: 2rem;
+    }
+    .hint {
+      font-size: 0.9rem;
+      color: #777;
+      margin-bottom: 8px;
+    }
+    .svg-container {
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      background: #FAFAFA;
+      border-radius: 20px;
+      border: 2px dashed #FFD1DC;
+      padding: 8px;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+    }
+    .paintable {
+      fill: #FFFFFF;
+      stroke: #333333;
+      stroke-width: 4;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      transition: fill 0.15s ease;
+    }
+
+    .palette-title {
+      font-weight: bold;
+      margin: 14px 0 8px;
+      color: #444;
+      font-size: 1rem;
+    }
+    .palette {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 720px;
+    }
+    .color-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .color-btn.selected {
+      transform: scale(1.18);
+      border-color: #333;
+      box-shadow: 0 0 0 4px #FFD166;
+    }
+    .toast {
+      margin-top: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #2E7D32;
+      min-height: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>🎨 Tập Tô Màu Cùng Linh Đan</h1>
+    <p class="subtitle">Chạm chọn màu rồi chạm vào hình để tô và nghe tiếng Anh nhé!</p>
+  </div>
+
+  <div class="top-controls">
+    <button id="musicBtn" class="btn btn-music off" onclick="toggleMusic()">🎵 Bật nhạc hộp nhạc</button>
+    <button class="btn btn-speak" onclick="speakCurrentItem()">🔊 Nghe đọc lại</button>
+    <button class="btn btn-clear" onclick="clearDrawing()">🧹 Tô lại từ đầu</button>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab-btn active" onclick="loadScene('cat', this)">🐱 Mèo (Cat)</button>
+    <button class="tab-btn" onclick="loadScene('fish', this)">🐟 Cá (Fish)</button>
+    <button class="tab-btn" onclick="loadScene('letterA', this)">🅰️ Chữ A (Apple)</button>
+    <button class="tab-btn" onclick="loadScene('letterB', this)">🅱️ Chữ B (Ball)</button>
+  </div>
+
+  <div class="board">
+    <div class="word-banner" id="wordBanner">Cat - Con Mèo</div>
+    <div class="hint" id="colorStatus">Màu đang chọn: <b>Red (Đỏ)</b></div>
+
+    <div class="svg-container" id="svgContainer"></div>
+
+    <div class="palette-title">Chọn màu cho bé:</div>
+    <div class="palette" id="palette"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    // ====== 1. DỮ LIỆU MÀU SẮC & HÌNH VẼ ======
+    const COLORS = [
+      { hex: '#FF4D4D', en: 'Red', vi: 'Đỏ' },
+      { hex: '#FF9F1C', en: 'Orange', vi: 'Cam' },
+      { hex: '#FFE66D', en: 'Yellow', vi: 'Vàng' },
+      { hex: '#2EC4B6', en: 'Green', vi: 'Xanh lá' },
+      { hex: '#3A86FF', en: 'Blue', vi: 'Xanh dương' },
+      { hex: '#9B5DE5', en: 'Purple', vi: 'Tím' },
+      { hex: '#FF70A6', en: 'Pink', vi: 'Hồng' },
+      { hex: '#8D5524', en: 'Brown', vi: 'Nâu' },
+      { hex: '#FFFFFF', en: 'White', vi: 'Trắng' }
+    ];
+
+    const SCENES = {
+      cat: {
+        en: 'Cat',
+        vi: 'Con Mèo',
+        speak: 'Cat! Let us color the cute cat!',
+        svg: `
+          <svg viewBox="0 0 300 300">
+            <!-- Đuôi -->
+            <path class="paintable" data-part="tail" d="M210,235 Q270,220 260,165 Q255,145 235,160 Q245,195 205,210 Z"/>
+            <!-- Thân -->
+            <ellipse class="paintable" data-part="body" cx="150" cy="215" rx="70" ry="60"/>
+            <!-- Tai trái & phải -->
+            <polygon class="paintable" data-part="ear" points="95,95 85,35 130,72"/>
+            <polygon class="paintable" data-part="ear" points="205,95 215,35 170,72"/>
+            <!-- Đầu -->
+            <circle class="paintable" data-part="head" cx="150" cy="115" r="62"/>
+            <!-- Bụng -->
+            <ellipse class="paintable" data-part="belly" cx="150" cy="222" rx="38" ry="34"/>
+            <!-- Mắt, mũi, miệng, ria (không tô) -->
+            <circle cx="128" cy="108" r="7" fill="#222"/>
+            <circle cx="172" cy="108" r="7" fill="#222"/>
+            <polygon class="paintable" data-part="nose" points="142,123 158,123 150,132"/>
+            <path d="M150,132 Q140,145 130,138 M150,132 Q160,145 170,138" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+            <line x1="95" y1="120" x2="68" y2="115" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+            <line x1="95" y1="130" x2="68" y2="134" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+            <line x1="205" y1="120" x2="232" y2="115" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+            <line x1="205" y1="130" x2="232" y2="134" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+          </svg>`
+      },
+      fish: {
+        en: 'Fish',
+        vi: 'Con Cá',
+        speak: 'Fish! Swim, swim, little fish!',
+        svg: `
+          <svg viewBox="0 0 300 300">
+            <!-- Vây trên -->
+            <path class="paintable" data-part="fin" d="M105,105 Q145,45 195,105 Z"/>
+            <!-- Vây dưới -->
+            <path class="paintable" data-part="fin" d="M120,195 Q150,245 185,195 Z"/>
+            <!-- Đuôi -->
+            <polygon class="paintable" data-part="tail" points="215,150 280,95 280,205"/>
+            <!-- Thân cá -->
+            <ellipse class="paintable" data-part="body" cx="135" cy="150" rx="95" ry="62"/>
+            <!-- Vảy sọc trang trí -->
+            <path class="paintable" data-part="stripe" d="M125,92 Q150,150 125,208 L155,205 Q180,150 155,95 Z"/>
+            <!-- Mắt & miệng -->
+            <circle cx="80" cy="135" r="10" fill="#222"/>
+            <circle cx="83" cy="132" r="3" fill="#fff"/>
+            <path d="M42,162 Q58,172 72,160" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+          </svg>`
+      },
+      letterA: {
+        en: 'Letter A',
+        vi: 'Chữ A - Apple',
+        speak: 'A! A is for Apple!',
+        svg: `
+          <svg viewBox="0 0 300 300">
+            <!-- Thân chữ A to -->
+            <path class="paintable" data-part="letter A" d="M150,35 L60,260 L105,260 L124,210 L176,210 L195,260 L240,260 Z M136,172 L150,122 L164,172 Z"/>
+            <!-- Quả táo nhỏ bên cạnh -->
+            <circle class="paintable" data-part="apple" cx="242" cy="82" r="32"/>
+            <path class="paintable" data-part="leaf" d="M242,50 Q262,25 278,42 Q260,55 242,50 Z"/>
+          </svg>`
+      },
+      letterB: {
+        en: 'Letter B',
+        vi: 'Chữ B - Ball',
+        speak: 'B! B is for Ball!',
+        svg: `
+          <svg viewBox="0 0 300 300">
+            <!-- Chữ B to -->
+            <path class="paintable" data-part="letter B" d="M65,40 L165,40 C215,40 235,70 235,100 C235,125 220,140 200,147 C225,155 242,175 242,205 C242,240 212,265 162,265 L65,265 Z M112,82 L112,130 L158,130 C178,130 188,120 188,106 C188,92 178,82 158,82 Z M112,170 L112,223 L162,223 C184,223 195,212 195,196 C195,180 184,170 162,170 Z"/>
+            <!-- Quả bóng nhỏ -->
+            <circle class="paintable" data-part="ball" cx="255" cy="70" r="28"/>
+            <path class="paintable" data-part="ball stripe" d="M232,55 Q255,70 278,55 L278,85 Q255,70 232,85 Z"/>
+          </svg>`
+      }
+    };
+
+    let selectedColor = COLORS[0];
+    let currentSceneKey = 'cat';
+
+    // ====== 2. ÂM THANH (WEB AUDIO API - KHÔNG CẦN FILE MP3) ======
+    let audioCtx = null;
+    let musicInterval = null;
+    let isMusicPlaying = false;
+    let noteIndex = 0;
+
+    // Giai điệu hộp nhạc vui vẻ (Twinkle / Music box style)
+    const MELODY = [
+      523.25, 523.25, 783.99, 783.99, 880.00, 880.00, 783.99, 0,
+      698.46, 698.46, 659.25, 659.25, 587.33, 587.33, 523.25, 0,
+      783.99, 783.99, 698.46, 698.46, 659.25, 659.25, 587.33, 0,
+      783.99, 783.99, 698.46, 698.46, 659.25, 659.25, 587.33, 0
+    ];
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playNote(freq, duration = 0.35, volume = 0.08, type = 'sine') {
+      if (!freq) return;
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playPopSound() {
+      // Tiếng "tít/bụp" vui tai khi bé tô màu
+      playNote(587.33, 0.12, 0.16, 'triangle');
+      setTimeout(() => playNote(880, 0.15, 0.12, 'sine'), 60);
+    }
+
+    function toggleMusic() {
+      initAudio();
+      const btn = document.getElementById('musicBtn');
+      if (isMusicPlaying) {
+        clearInterval(musicInterval);
+        isMusicPlaying = false;
+        btn.textContent = '🎵 Bật nhạc hộp nhạc';
+        btn.classList.add('off');
+      } else {
+        isMusicPlaying = true;
+        btn.textContent = '🔇 Tắt nhạc hộp nhạc';
+        btn.classList.remove('off');
+        musicInterval = setInterval(() => {
+          const freq = MELODY[noteIndex % MELODY.length];
+          if (freq > 0) playNote(freq, 0.38, 0.055, 'sine');
+          noteIndex++;
+        }, 420);
+      }
+    }
+
+    // ====== 3. GIỌNG ĐỌC TIẾNG ANH ======
+    function speakEn(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.85; // Đọc chậm rõ cho bé dễ nghe
+        utter.pitch = 1.1; // Giọng tươi vui
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function speakCurrentItem() {
+      initAudio();
+      speakEn(SCENES[currentSceneKey].speak);
+    }
+
+    // ====== 4. HIỂN THỊ BẢNG MÀU & HÌNH VẼ ======
+    function buildPalette() {
+      const palette = document.getElementById('palette');
+      palette.innerHTML = '';
+      COLORS.forEach((c, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'color-btn' + (idx === 0 ? ' selected' : '');
+        btn.style.backgroundColor = c.hex;
+        btn.title = `${c.en} (${c.vi})`;
+        btn.onclick = () => {
+          initAudio();
+          document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedColor = c;
+          document.getElementById('colorStatus').innerHTML = `Màu đang chọn: <b>${c.en} (${c.vi})</b>`;
+          playNote(659.25, 0.12, 0.1, 'triangle');
+          speakEn(c.en);
+        };
+        palette.appendChild(btn);
+      });
+    }
+
+    function loadScene(key, tabEl) {
+      initAudio();
+      currentSceneKey = key;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (tabEl) tabEl.classList.add('active');
+
+      const scene = SCENES[key];
+      document.getElementById('wordBanner').textContent = `${scene.en} - ${scene.vi}`;
+      document.getElementById('svgContainer').innerHTML = scene.svg;
+      document.getElementById('toast').textContent = '';
+
+      // Gắn sự kiện chạm để tô màu
+      document.querySelectorAll('#svgContainer .paintable').forEach(part => {
+        part.onclick = () => {
+          initAudio();
+          part.style.fill = selectedColor.hex;
+          playPopSound();
+          const partName = part.getAttribute('data-part') || scene.en;
+          document.getElementById('toast').textContent = `Giỏi quá! ${selectedColor.en} ${partName}! 🌟`;
+          speakEn(`${selectedColor.en}!`);
+        };
+      });
+
+      speakEn(scene.speak);
+    }
+
+    function clearDrawing() {
+      initAudio();
+      playNote(523.25, 0.15, 0.1, 'triangle');
+      document.querySelectorAll('#svgContainer .paintable').forEach(part => {
+        part.style.fill = '#FFFFFF';
+      });
+      document.getElementById('toast').textContent = 'Đã xóa trắng! Bé tô lại thật đẹp nhé!';
+    }
+
+    // Khởi tạo khi mở trang
+    buildPalette();
+    loadScene('cat');
+  </script>
+</body>
+</html>
